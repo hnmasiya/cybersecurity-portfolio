@@ -736,7 +736,7 @@
             <div class="section-header">
                 <div>
                     <h2 class="section-title">Flagship Security Labs</h2>
-                    <p style="color:var(--text-secondary);margin:.5rem 0 1.5rem;max-width:820px;">Five evidence-driven defensive case studies covering malware triage, phishing/BEC, modern identity security, ransomware response and AI-assisted SOC operations. Published evidence uses synthetic, safe training artifacts.</p>
+                    <p style="color:var(--text-secondary);margin:.5rem 0 1.5rem;max-width:820px;">Selected defensive case studies across malware triage, phishing/BEC, identity security, ransomware response and AI-assisted SOC operations. Each case study links to its own evidence; training scenarios are labelled as simulated or synthetic.</p>
                 </div>
             </div>
             <div class="grid-4">
@@ -769,7 +769,7 @@
         <section id="evidence-hubs">
             <div class="section-header">
                 <h2 class="section-title">Evidence Hubs</h2>
-                <p style="color:var(--text-secondary);margin:.5rem 0 1.5rem;max-width:760px;">Focused entry points for recruiters and technical reviewers. Each hub links directly to source evidence in the repository and preserves the portfolio's evidence-scope standard.</p>
+                <p style="color:var(--text-secondary);margin:.5rem 0 1.5rem;max-width:760px;">Quick links to specialist evidence pages. Detailed project write-ups and supporting artefacts are kept in the linked repositories.</p>
             </div>
             <div class="grid-4">
                 <a class="glass-card" href="soc-analyst.html">
@@ -1133,43 +1133,6 @@ f5d18ad19f1341cef5b2c3dd6c55504df5936e2adcc73f8a6fefbcdfca3caf87
                     </div>
                 </div>
 
-                <!-- Wazuh SIEM -->
-                <div class="card project-item" data-category="synthetic">
-                    <div>
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
-                            <h3 class="project-title">Wazuh SIEM Rules & FIM Lab</h3>
-                            <span class="project-badge badge-synthetic">Synthetic Lab</span>
-                        </div>
-                        <div class="metric-badge">🛡️ Custom Wazuh Rules Validated Against Test Events</div>
-                        <p class="project-desc">Deployed Wazuh agents across lab nodes. Authored custom XML detection rules to flag privilege escalation and established File Integrity Monitoring (FIM) for system directories.</p>
-
-                        <div class="terminal-preview">
-                            <div class="terminal-header">
-                                <span>ARTIFACT // WAZUH_LOCAL_RULES.XML</span>
-                                <div>
-                                    <span style="margin-right:10px;">MITRE T1548</span>
-                                    <button class="copy-btn" onclick="copyTerminal(this)">Copy</button>
-                                </div>
-                            </div>
-<code class="code-snippet">&lt;rule id="100002" level="10"&gt;
-  &lt;if_sid&gt;5715&lt;/if_sid&gt;
-  &lt;match&gt;sudo: privilege escalation&lt;/match&gt;
-  &lt;description&gt;Possible privilege escalation alert&lt;/description&gt;
-&lt;/rule&gt;</code>
-                        </div>
-
-                        <div class="tag-group">
-                            <span class="tag">Wazuh SIEM</span>
-                            <span class="tag">XML Rules</span>
-                            <span class="tag">FIM</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <button class="btn-quicklook" onclick="showModal('Wazuh SIEM Lab', 'Built custom XML detection rules for privilege escalation and configured File Integrity Monitoring on critical system configurations.')">Overview</button>
-                        <a href="https://github.com/hnmasiya/cybersecurity-portfolio/tree/main/SIEM/Wazuh/Detection-Engineering-Lab" target="_blank" class="btn-link">View Artifacts →</a>
-                    </div>
-                </div>
-
                 <!-- Splunk SOC Lab Track -->
                 <div class="card project-item" data-category="synthetic">
                     <div>
@@ -1289,7 +1252,7 @@ Caller User: 'bad_actor_admin'</code>
         <!-- Capabilities Snapshot -->
         <section id="snapshot">
             <div class="section-header">
-                <h2 class="section-title">Core Competencies</h2>
+                <h2 class="section-title">Technical Skills</h2>
             </div>
             <div class="grid-4">
                 <div class="card snapshot-card">
@@ -1460,7 +1423,7 @@ Caller User: 'bad_actor_admin'</code>
 
     <section id="final-validation" class="container" aria-labelledby="final-validation-title">
   <div class="section-header">
-    <h2 id="final-validation-title" class="section-title">Recent Evidence Validation</h2>
+    <h2 id="final-validation-title" class="section-title">Evidence &amp; Validation</h2>
   </div>
   <div class="card">
     <p class="project-desc"><strong>Four previously pending evidence tracks now have retained controlled/offline validation artifacts.</strong> These exercises use synthetic or offline data and do not represent production incidents or live customer environments.</p>
