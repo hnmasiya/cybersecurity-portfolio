@@ -167,7 +167,6 @@ Python · Bash · PowerShell · JSON/YAML · IOC enrichment · alert-triage auto
 - **Google Cybersecurity Professional Certificate**
 - **Google IT Support Professional Certificate**
 - **Introduction to Generative AI** — Google
-- **Google AI Essentials**
 - **Artificial Intelligence Fundamentals** — IBM
 
 ### Columbia+
