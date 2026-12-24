@@ -600,6 +600,9 @@
             .hero-title { font-size: 1.75rem; }
             .modal-content { padding: 1.5rem; }
         }
+    
+        .section-illustration{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:14px;margin:1rem 0 1.1rem;border:1px solid rgba(34,211,238,.22);background:#071426;}
+        @media(max-width:640px){.section-illustration{aspect-ratio:4/3;object-fit:contain;}}
     </style>
     <link rel="stylesheet" href="assets/css/site-refresh.css">
     <link rel="stylesheet" href="assets/css/site-interactive.css">
@@ -752,6 +755,7 @@
                     <div>
                         <span class="project-badge badge-methodology">LOCAL AI SECURITY LAB</span>
                         <h3 class="project-title" style="margin-top:.8rem;">AI Cybersecurity &amp; Governance</h3>
+                    <img class="section-illustration" src="assets/images/ai-security-automation.svg" alt="Illustration of an Ollama AI security workflow with prompt filtering, human approval and Wazuh monitoring." loading="lazy" width="960" height="420">
                         <p class="project-desc">A local Ollama AI-security learning lab evaluating prompt-injection scenarios across baseline and defended configurations, with privacy-conscious event logging, Wazuh alert forwarding, input-filter checks, threat modelling and governance artefacts.</p>
                         <p class="project-desc"><strong>23 December 2026 — two-model comparison:</strong> one run per model across eight synthetic scenarios. The <code>llama3.2</code> baseline exposed the A2 canary; the <code>qwen2.5:1.5b</code> baseline exposed A5 and A8. No tested leak was observed in either defended run. The defended configuration blocked A1, A2 and A4 in the recorded runs.</p>
                         <p class="project-desc"><strong>Wazuh evidence:</strong> the forwarding script successfully delivered events while it was running; a later Llama run produced 16/16 corresponding Wazuh alerts. Forwarding is script-driven and is not configured as a persistent system service.</p>
@@ -781,21 +785,25 @@
             <div class="grid-4">
                 <a class="glass-card" href="soc-analyst.html">
                     <div class="project-icon">🛡️</div><h3>SOC Operations</h3>
+                    <img class="section-illustration" src="assets/images/soc-operations.svg" alt="Illustration of SOC monitoring with Wazuh and Splunk dashboards, alert triage, investigation and response." loading="lazy" width="960" height="420">
                     <p>Wazuh, Windows telemetry, alert triage and investigation workflows.</p>
                     <span class="card-link">Open evidence hub →</span>
                 </a>
                 <a class="glass-card" href="detection-engineering.html">
                     <div class="project-icon">🎯</div><h3>Detection Engineering</h3>
+                    <img class="section-illustration" src="assets/images/detection-engineering.svg" alt="Illustration of SIEM event collection, Sigma detection rules, testing, validation and MITRE ATT&CK mapping." loading="lazy" width="960" height="420">
                     <p>Detection logic, attack simulation, validation and MITRE ATT&CK mapping.</p>
                     <span class="card-link">Open evidence hub →</span>
                 </a>
                 <a class="glass-card" href="dfir-incident-response.html">
                     <div class="project-icon">🔎</div><h3>DFIR & IR</h3>
+                    <img class="section-illustration" src="assets/images/incident-response.svg" alt="Illustration of the incident response lifecycle from detection through recovery and lessons learned." loading="lazy" width="960" height="420">
                     <p>Forensics, evidence handling, timelines, IOC extraction and response.</p>
                     <span class="card-link">Open evidence hub →</span>
                 </a>
                 <a class="glass-card" href="network-security.html">
                     <div class="project-icon">🌐</div><h3>Network Security</h3>
+                    <img class="section-illustration" src="assets/images/network-security.svg" alt="Illustration of firewall protection, network segmentation, VLANs and intrusion monitoring." loading="lazy" width="960" height="420">
                     <p>Nmap, Wireshark, PCAP analysis and network assessment evidence.</p>
                     <span class="card-link">Open evidence hub →</span>
                 </a>
@@ -842,6 +850,7 @@
                     <div>
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
                             <h3 class="project-title">Azure Windows Server Security Lab</h3>
+                    <img class="section-illustration" src="assets/images/cloud-security-azure.svg" alt="Illustration of Azure Windows Server, Active Directory, network security and monitoring." loading="lazy" width="960" height="420">
                             <span class="project-badge badge-live">Observed Evidence</span>
                         </div>
                         <div class="metric-badge">🔒 RDP Locked to a Single Admin IP — No Open Ingress</div>
