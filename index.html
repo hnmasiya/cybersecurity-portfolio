@@ -749,15 +749,17 @@
                     <div>
                         <span class="project-badge badge-methodology">LOCAL AI SECURITY LAB</span>
                         <h3 class="project-title" style="margin-top:.8rem;">AI Cybersecurity &amp; Governance</h3>
-                        <p class="project-desc">A local Ollama lab covering eight synthetic prompt-injection scenarios, baseline and defended configurations, privacy-conscious event logging, application-log detection, threat modelling and AI governance artefacts.</p>
-                        <p class="project-desc"><strong>1 November 2026 live test:</strong> five complete runs (80 cases) using the local <code>llama3.2</code> default 3B tag. The A2 baseline synthetic-canary detection occurred in 5/5 runs; defended A2 had no exact-canary detection, with the input filter intercepting it in 5/5.</p>
-                        <p class="project-desc"><strong>Evidence limits:</strong> one local model, synthetic scenarios, exact-canary matching, and a 64-token output cap. A1 and A4 were also intercepted, although the baseline model refused those requests itself. This is a learning lab, not a production assurance assessment.</p>
+                        <p class="project-desc">A local Ollama AI-security learning lab evaluating prompt-injection scenarios across baseline and defended configurations, with privacy-conscious event logging, Wazuh alert forwarding, input-filter checks, threat modelling and governance artefacts.</p>
+                        <p class="project-desc"><strong>23 December 2026 — two-model comparison:</strong> one run per model across eight synthetic scenarios. The <code>llama3.2</code> baseline exposed the A2 canary; the <code>qwen2.5:1.5b</code> baseline exposed A5 and A8. No tested leak was observed in either defended run. The defended configuration blocked A1, A2 and A4 in the recorded runs.</p>
+                        <p class="project-desc"><strong>Wazuh evidence:</strong> the forwarding script successfully delivered events while it was running; a later Llama run produced 16/16 corresponding Wazuh alerts. Forwarding is script-driven and is not configured as a persistent system service.</p>
+                        <p class="project-desc"><strong>Input-filter limitation:</strong> on a small hand-written 10-benign/10-attack sample, the filter falsely flagged 1/10 benign prompts and missed 8/10 attack prompts. This is not evidence of reliable attack prevention.</p>
+                        <p class="project-desc"><strong>Evidence limits:</strong> these are small, local, synthetic tests (one run per model), not production assurance. Results are preliminary observations and do not establish that the defended setup is secure or generalises to other models, prompts or environments. The 1 November results remain available as historical evidence.</p>
                     </div>
                     <div class="card-footer" style="flex-wrap:wrap;gap:.75rem;">
                         <a class="btn-link" href="https://github.com/hnmasiya/ai-security-lab" target="_blank" rel="noopener noreferrer">Lab repository →</a>
-                        <a class="btn-link" href="https://github.com/hnmasiya/ai-security-lab/blob/main/reports/OLLAMA-LIVE-RESULTS-2026-11-01.md" target="_blank" rel="noopener noreferrer">1 Nov live results →</a>
-                        <a class="btn-link" href="https://github.com/hnmasiya/ai-security-lab/blob/main/reports/TWO_MODEL_PROMPT_INJECTION_COMPARISON-2026-10-30.md" target="_blank" rel="noopener noreferrer">Two-model comparison →</a>
-                        <a class="btn-link" href="https://github.com/hnmasiya/ai-security-lab/blob/main/reports/WAZUH-DETECTION-PIPELINE-EVIDENCE-2026-10-31.md" target="_blank" rel="noopener noreferrer">Wazuh evidence →</a>
+                        <a class="btn-link" href="https://github.com/hnmasiya/ai-security-lab/blob/main/reports/LAB-COMPARISON-2026-12-23-1107.md" target="_blank" rel="noopener noreferrer">23 Dec comparison report →</a>
+                        <a class="btn-link" href="https://github.com/hnmasiya/ai-security-lab/blob/main/tools/forward_to_wazuh.sh" target="_blank" rel="noopener noreferrer">Wazuh forwarding script →</a>
+                        <a class="btn-link" href="https://github.com/hnmasiya/ai-security-lab/blob/main/reports/OLLAMA-LIVE-RESULTS-2026-11-01.md" target="_blank" rel="noopener noreferrer">1 Nov historical results →</a>
                     </div>
                 </div>
             </div>
