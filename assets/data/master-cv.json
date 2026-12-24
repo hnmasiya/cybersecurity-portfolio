@@ -1,0 +1,116 @@
+{
+  "name": "Hazvinei N Masiya",
+  "headline": "IT Support & Infrastructure Specialist | Cybersecurity Operations",
+  "location": "Harare, Zimbabwe",
+  "email": "",
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://masiya-hub.org/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/hnmasiya"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hazvinei-masiya/"
+    }
+  ],
+  "summary": "IT support and infrastructure professional with 12+ years of experience supporting business users, endpoints, networks and business-critical technology. Experienced in Windows, Active Directory, Microsoft 365, LAN/Wi-Fi troubleshooting, network infrastructure, remote support and customer-facing technical operations. Building on this foundation through hands-on cybersecurity portfolio work in SIEM monitoring, alert triage, detection engineering, incident investigation, network analysis and security automation.",
+  "skills": [
+    "Windows 10/11",
+    "Windows Server",
+    "Active Directory",
+    "Microsoft 365",
+    "Exchange Online",
+    "LAN/WAN",
+    "TCP/IP",
+    "Wi-Fi",
+    "VPN",
+    "Cisco and Aruba networking",
+    "Dell Versa SD-WAN",
+    "AnyDesk",
+    "TeamViewer",
+    "RDP",
+    "Wazuh",
+    "Splunk",
+    "Wireshark",
+    "Nmap",
+    "Python",
+    "SIEM",
+    "MITRE ATT&CK",
+    "Zendesk",
+    "GrooveHQ",
+    "IQ Retail",
+    "RetailMan",
+    "Yeastar PABX"
+  ],
+  "experience": [
+    {
+      "role": "IT Support / Infrastructure Consultant",
+      "company": "Zuetech Technology Solutions",
+      "dates": "January 2021 – Present",
+      "items": [
+        "Provide first- and second-line support across client environments, troubleshooting Windows workstations, Microsoft 365, Active Directory, software and connectivity.",
+        "Support user accounts and access, workstation deployment, incident follow-up and technical service continuity.",
+        "Provide remote support using AnyDesk, TeamViewer and Remote Desktop Protocol.",
+        "Contribute to client infrastructure engagements involving enterprise networking and SD-WAN deployments."
+      ]
+    },
+    {
+      "role": "IT Support Technician",
+      "company": "Raising Dawn Investments",
+      "dates": "2019 – 2020",
+      "items": [
+        "Delivered desktop, application, printer and network support across business locations.",
+        "Supported IQ Retail POS, Yeastar PABX, Sophos RED and VPN connectivity."
+      ]
+    },
+    {
+      "role": "IT Support Technician",
+      "company": "Compusys Technology",
+      "dates": "2016 – 2018",
+      "items": [
+        "Provided desktop, hardware, software and RetailMan POS support; coordinated vendor support and equipment returns."
+      ]
+    },
+    {
+      "role": "Help Desk Support Technician",
+      "company": "shermanit",
+      "dates": "2014 – 2015",
+      "items": [
+        "Supported 200+ users across multiple locations and handled approximately 15–20 tickets per day.",
+        "Used Zendesk and GrooveHQ for incident logging, prioritisation, resolution and escalation."
+      ]
+    },
+    {
+      "role": "IT Support (Contract)",
+      "company": "Abbeydale",
+      "dates": "2012",
+      "items": [
+        "Assisted with PC re-imaging, domain joining, switching, VoIP and IP-camera connectivity, and legacy equipment decommissioning."
+      ]
+    }
+  ],
+  "credentials": [
+    "CompTIA Security+ (SY0-701)",
+    "Google Cybersecurity Professional Certificate",
+    "Google IT Support Professional Certificate",
+    "Introduction to AI Security — AI Security University",
+    "LLM Security Fundamentals — AI Security University",
+    "MCP Security Fundamentals — AI Security University"
+  ],
+  "education": [
+    "BSc Computer Science — Unicaf University (in progress; expected 2027)"
+  ],
+  "portfolio": [
+    "SOC operations, SIEM monitoring and alert triage",
+    "Detection engineering and MITRE ATT&CK mapping",
+    "Incident response and DFIR",
+    "Network security and PCAP analysis",
+    "Cloud security architecture and security automation"
+  ],
+  "notice": "Professional employment is distinguished from independent labs, coursework and virtual job simulations. Technical lab evidence is not presented as production SOC employment.",
+  "mobility": "Based in Harare, Zimbabwe. Open to suitable roles in Zimbabwe and to relocation where work authorisation is available. Work authorisation is assessed against each vacancy and destination. No overseas work rights or guaranteed visa sponsorship are claimed."
+}
