@@ -157,7 +157,6 @@ Python · Bash · PowerShell · JSON/YAML · IOC enrichment · alert-triage auto
 ### Cybersecurity & Security
 - **CompTIA Security+ Certified (SY0-701)**
 - **Introduction to AI Security** — AI Security University
-- **GRC Fundamentals** — CyberExam
 - **Junior Cybersecurity Analyst Career Path** — Cisco
 - **Introduction to Cybersecurity** — Cisco
 
@@ -167,7 +166,6 @@ Python · Bash · PowerShell · JSON/YAML · IOC enrichment · alert-triage auto
 - **Google Cybersecurity Professional Certificate**
 - **Google IT Support Professional Certificate**
 - **Introduction to Generative AI** — Google
-- **Google AI Essentials**
 - **Artificial Intelligence Fundamentals** — IBM
 
 ### Columbia+
