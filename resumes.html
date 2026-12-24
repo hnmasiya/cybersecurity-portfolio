@@ -1,83 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><script src="/assets/js/theme-init.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Hazvinei Nomatter Masiya — automatic country-aware cybersecurity resume delivery.">
-<title>Hazvinei Nomatter Masiya | Resume</title>
+<!doctype html>
+<html lang="en"><head><script src="/assets/js/theme-init.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hazvinei N Masiya — IT Support, Infrastructure and Cybersecurity Operations CV. One location-aware download with regional PDF formatting.">
+<title>Hazvinei N Masiya | Download CV</title>
+<link rel="stylesheet" href="/assets/css/site-refresh-simple.css"><link rel="stylesheet" href="/assets/css/site-calm.css">
 <style>
-:root{color-scheme:dark;--bg:#080b11;--card:#111827;--border:#263247;--text:#f8fafc;--muted:#94a3b8;--green:#10b981}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at top,rgba(16,185,129,.08),transparent 42%),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:32px 18px}main{width:min(720px,100%)}h1{margin:0 0 10px;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em}.card{background:rgba(17,24,39,.78);border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:0 16px 40px rgba(0,0,0,.18)}.card h2{margin:0 0 10px;font-size:1.45rem}.card p{color:var(--muted);line-height:1.65;margin:0}.download{margin-top:20px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:9px;background:var(--green);color:#03140e;border:1px solid var(--green);font-weight:700;font-size:.95rem;text-decoration:none}
-</style><link rel="stylesheet" href="/assets/css/site-refresh-simple.css"><link rel="stylesheet" href="/assets/css/site-calm.css">
-</head>
-<body>
-<main>
-<h1>Cybersecurity-first profile</h1>
-<section class="card">
-<h2>HN Masiya Resume</h2>
-<div class="download">
-<a id="download" class="btn" href="resume-variants/pdf/international.pdf" rel="noopener" download="Hazvinei_Masiya_Resume.pdf">📄 View / Download Hazvinei Masiya Resume</a>
-</div>
-</section>
-</main>
-<script>
-const countryToVariant={
-US:"us-resume",CA:"canadian-resume",GB:"uk-cv",IE:"irish-cv",
-AU:"australian-resume",NZ:"new-zealand-resume",
-DE:"german-cv",FR:"french-cv",NL:"dutch-cv",CH:"swiss-cv",
-AE:"uae-resume",QA:"qatar-resume",SA:"saudi-arabia-resume",
-ZA:"south-african-cv",ZW:"zimbabwe-cv",NG:"nigerian-cv",KE:"kenyan-cv",
-IN:"indian-resume",SG:"singapore-resume",JP:"japan-resume",KR:"south-korea-resume",
-BR:"brazil-resume",MX:"mexico-resume"
-};
-const regionCountries={
-europe:new Set("AL AD AT BE BG HR CY CZ DK EE FI GR HU IS IT LV LI LT LU MT MC ME NO PL PT RO SM RS SK SI ES SE UA VA".split(" ")),
-africa:new Set("DZ AO BW CM EG ET GH KE MW MZ NA RW SN TZ UG ZM ZW ZA NG".split(" ")),
-middleEast:new Set("BH IL JO KW LB OM QA SA AE".split(" ")),
-asiaPacific:new Set("BD CN HK ID JP KH LK MY MM NP PH PK SG TH TW VN AU NZ".split(" "))
-};
-function variantFor(code){
- if(countryToVariant[code]) return countryToVariant[code];
- if(regionCountries.europe.has(code)) return "europe";
- if(regionCountries.africa.has(code)) return "africa";
- if(regionCountries.middleEast.has(code)) return "middle-east";
- if(regionCountries.asiaPacific.has(code)) return "asia-pacific";
- return "international";
-}
-function applyResumeLink(variant){
- const link=document.getElementById("download");
- link.href="resume-variants/pdf/"+variant+".pdf";
- link.setAttribute("download","Hazvinei_Masiya_Resume.pdf");
- link.removeAttribute("target");
- link.setAttribute("rel","noopener");
- link.setAttribute("aria-label","Download Hazvinei_Masiya_Resume.pdf");
- link.dataset.variant=variant;
-}
-async function downloadResume(event){
- event.preventDefault();
- const link=document.getElementById("download");
- const variant=link.dataset.variant||"international";
- try{
-   const response=await fetch(link.href,{cache:"no-store"});
-   if(!response.ok) throw new Error("resume download failed");
-   const blob=await response.blob();
-   const objectUrl=URL.createObjectURL(blob);
-   const anchor=document.createElement("a");
-   anchor.href=objectUrl;
-   anchor.download="Hazvinei_Masiya_Resume.pdf";
-   document.body.appendChild(anchor);
-   anchor.click();
-   anchor.remove();
-   setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
- }catch(error){
-   window.location.href=link.href;
- }
-}
-document.getElementById("download").addEventListener("click",downloadResume);
-fetch("https://ipapi.co/country/",{cache:"no-store"})
- .then(r=>r.ok?r.text():Promise.reject(new Error("country lookup failed")))
- .then(code=>applyResumeLink(variantFor(code.trim().toUpperCase())))
- .catch(()=>applyResumeLink("international"));
-</script>
-</body>
-</html>
+:root{color-scheme:dark;--bg:#080d17;--panel:#111d2d;--line:#2a3b50;--ink:#f5f8fc;--muted:#a8b6c9;--accent:#65d8cf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:42px 22px}h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.1;margin:.35rem 0}
+.sub,.accent{color:var(--accent);font-weight:700}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:grid;gap:5px;min-width:220px;flex:1}select,button{font:inherit;border-radius:9px;padding:11px 14px}select{background:#0b1422;color:var(--ink);border:1px solid #456078}button{background:var(--accent);color:#061614;border:1px solid var(--accent);font-weight:750;cursor:pointer}button:disabled{opacity:.65;cursor:wait}
+a{color:var(--accent)}.section{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.job{margin:18px 0}.job h3{margin:0}.job p{margin:2px 0}.notice{border-left:3px solid var(--accent);padding:10px 14px;background:#0b2630;color:#c3cedb}
+</style></head><body><main>
+<p class="muted">Recruiter CV · Regional PDF formatting</p><h1>Hazvinei N Masiya</h1><p class="sub">IT Support & Infrastructure Specialist | Cybersecurity Operations</p>
+<p class="muted">Harare, Zimbabwe · <a href="https://masiya-hub.org/">Portfolio</a> · <a href="https://github.com/hnmasiya">GitHub</a> · <a href="https://www.linkedin.com/in/hazvinei-masiya/">LinkedIn</a></p>
+<section class="card"><h2>Download my CV</h2><p>One download link builds a PDF in a regional layout. Your country is detected to suggest the format; you can change it manually before downloading.</p>
+<div class="controls"><label class="field" for="region">CV format <select id="region"><option value="auto">Detect my location</option><option value="southern-africa">Zimbabwe / Southern Africa</option><option value="east-africa">Kenya / East Africa</option><option value="uk-europe">UK / Europe</option><option value="gulf">Gulf / Middle East</option><option value="north-america">USA / Canada</option><option value="anz">Australia / New Zealand</option><option value="international">International</option></select></label>
+<button id="download" type="button">Download My CV (PDF)</button></div>
+<p id="status" class="muted" role="status" aria-live="polite">Preparing regional format…</p>
+<p class="muted">Location detection is used only to choose a document layout. If detection is unavailable, choose a format above. No location is stored by this page.</p></section>
+<section class="card" id="cv"><h2>Professional profile</h2><p id="summary"></p><div class="section"><h2>Technical skills</h2><p id="skills"></p></div><div class="section"><h2>Professional experience</h2><div id="experience"></div></div><div class="section"><h2>Certifications & professional credentials</h2><ul id="credentials"></ul></div><div class="section"><h2>Education</h2><ul id="education"></ul></div><div class="section"><h2>Portfolio evidence</h2><ul id="portfolio"></ul></div><p class="notice" id="notice"></p><div class="section"><h2>Mobility & work authorisation</h2><p id="mobility"></p></div></section>
+</main><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="/assets/js/resume-builder.js"></script></body></html>
