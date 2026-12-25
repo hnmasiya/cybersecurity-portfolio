@@ -1,6 +1,6 @@
 {
   "name": "Hazvinei N Masiya",
-  "headline": "IT Support Engineer | Network & SD-WAN | Active Directory & Microsoft 365 | CompTIA Security+ | Aspiring SOC Analyst (Wazuh SIEM)",
+  "headline": "Cybersecurity & IT Infrastructure Specialist | CompTIA Security+ | SOC Operations, SIEM & Detection Engineering",
   "location": "Harare, Zimbabwe",
   "email": "",
   "links": [
@@ -17,7 +17,7 @@
       "url": "https://www.linkedin.com/in/hazvinei-masiya/"
     }
   ],
-  "summary": "IT Support Engineer with 12+ years of experience across IT support, networks and infrastructure, now advancing into security operations. CompTIA Security+ certified. Experienced supporting users, Windows endpoints, Active Directory, Microsoft 365, LAN/Wi-Fi and enterprise SD-WAN. Hands-on cybersecurity portfolio work includes Wazuh and Splunk SIEM monitoring, alert triage, detection engineering, MITRE ATT&CK mapping, network analysis and Python security automation. Professional employment is distinguished from independent labs and coursework.",
+  "summary": "CompTIA Security+ certified IT and infrastructure professional with 12+ years of experience supporting enterprise users, Windows environments, identity and access, networks and business-critical technology. Based in Harare, Zimbabwe, and advancing into cybersecurity operations through independently built, documented and validated lab work. GitHub evidence covers Wazuh and Splunk SIEM monitoring, alert triage, Sigma and custom detection logic, MITRE ATT&CK mapping, Windows/Active Directory event analysis with Python, endpoint telemetry, incident response and DFIR, network reconnaissance and PCAP analysis, cloud security architecture with GCP and Terraform, application security and security automation. Professional employment is clearly separated from independent labs, coursework and virtual job simulations.",
   "skills": [
     "IT Support",
     "Technical Support",
@@ -58,7 +58,24 @@
     "GrooveHQ",
     "IQ Retail",
     "RetailMan",
-    "Yeastar PABX"
+    "Yeastar PABX",
+    "Sysmon",
+    "Sigma Detection Rules",
+    "Splunk Search Processing Language (SPL)",
+    "Volatility",
+    "AVML",
+    "tshark",
+    "Burp Suite",
+    "OWASP Top 10",
+    "OWASP Juice Shop",
+    "DVWA",
+    "Terraform",
+    "Google Cloud Platform (GCP)",
+    "Azure",
+    "Bash",
+    "IOC Extraction",
+    "Forensic Evidence Handling",
+    "Security Testing & Validation"
   ],
   "experience": [
     {
@@ -128,7 +145,15 @@
     "LLM Security Fundamentals — AI Security University",
     "MCP Security Fundamentals — AI Security University",
     "AI Security for Everyone — AI Security University",
-    "AI Security & Governance — Securiti"
+    "AI Security & Governance — Securiti",
+    "GRC Fundamentals — CyberExam",
+    "Junior Cybersecurity Analyst Career Path — Cisco",
+    "Introduction to Cybersecurity — Cisco",
+    "Google Cybersecurity Specialization — Google",
+    "Google IT Support Specialization — Google",
+    "Introduction to Generative AI — Google",
+    "Artificial Intelligence Fundamentals — IBM",
+    "Columbia University Columbia+ digital badge — credential verification available via Columbia+"
   ],
   "education": [
     "BSc Computer Science — Unicaf University (in progress; expected 2027)",
@@ -137,11 +162,16 @@
     "Coursework toward Diploma in Networking & PC Maintenance — MacMaine School of Computing"
   ],
   "portfolio": [
-    "SOC operations, SIEM monitoring and alert triage",
-    "Detection engineering and MITRE ATT&CK mapping",
-    "Incident response and DFIR",
-    "Network security and PCAP analysis",
-    "Cloud security architecture and security automation"
+    "SOC operations and SIEM monitoring — Wazuh and Splunk; alert triage, Windows/Sysmon telemetry and investigation",
+    "Detection engineering — custom Wazuh rules, Sigma logic, MITRE ATT&CK mapping and validation",
+    "Active Directory security — Python Windows Security Event Log parser and privileged-group change detection",
+    "Incident response and DFIR — Linux and Windows forensic workflows, evidence handling and IOC analysis",
+    "Network security — Nmap reconnaissance, Wireshark/tshark analysis and PCAP investigation",
+    "Cloud security — GCP secure VPC architecture, IAM controls and Terraform infrastructure as code",
+    "Application security — authorised OWASP, DVWA and Juice Shop testing; Bandit static analysis",
+    "Security automation — Python, Bash and PowerShell scripts and SOC workflow automation",
+    "AI security and governance — prompt-injection testing, defensive controls, synthetic-event detection and governance artefacts",
+    "Virtual job simulations — Mastercard Cybersecurity and Datacom Cyber Security Operations (Forage); not employment"
   ],
   "notice": "Professional employment is distinguished from independent labs, coursework and virtual job simulations. Technical lab evidence is not presented as production SOC employment.",
   "mobility": "Based in Harare, Zimbabwe. Open to suitable roles in Zimbabwe and to relocation where work authorisation is available. Work authorisation is assessed against each vacancy and destination. No overseas work rights or guaranteed visa sponsorship are claimed."
