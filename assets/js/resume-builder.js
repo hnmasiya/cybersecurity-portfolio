@@ -20,7 +20,7 @@ function build(){if(!window.jspdf||!window.jspdf.jsPDF)throw Error("PDF library 
 const heading=(s)=>{if(y>pageH-25){doc.addPage();y=cfg.margin;}doc.setFont("helvetica","bold");doc.setFontSize(cfg.heading);doc.text(s,x,y);y+=7;doc.setFont("helvetica","normal");};
 const para=(s)=>{y=addText(doc,s,x,y,w,cfg.font,cfg.font*cfg.line);y+=2;};
 doc.setProperties({title:cv.name+" — "+cfg.label+" CV",subject:"Regional CV format",author:cv.name,creator:"masiya-hub.org CV builder"});
-doc.setFont("helvetica","bold");doc.setFontSize(20);doc.text(cv.name,x,y);y+=8;doc.setFontSize(11);doc.text(cv.headline,x,y);y+=6;doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(cv.location+" | "+cv.links.map(l=>l.url).join(" | "),x,y,{maxWidth:w});y+=9;
+doc.setFont("helvetica","bold");doc.setFontSize(23);doc.text(cv.name,x,y);y+=9;doc.setFont("helvetica","bold");doc.setFontSize(11);y=addText(doc,cv.headline,x,y,w,11,5.2);y+=1;doc.setFont("helvetica","normal");doc.setFontSize(9.5);y=addText(doc,cv.location+" | "+cv.links.map(l=>l.url).join(" | "),x,y,w,9.5,4.8);y+=3;doc.setDrawColor(95,125,150);doc.setLineWidth(0.35);doc.line(x,y,pageW-x,y);y+=7;
 heading("PROFESSIONAL PROFILE");para(cv.summary);
 heading("TECHNICAL SKILLS");para(cv.skills.join(" · "));
 heading("PROFESSIONAL EXPERIENCE");cv.experience.forEach(job=>{if(y>pageH-30){doc.addPage();y=cfg.margin;}doc.setFont("helvetica","bold");y=addText(doc,job.role+" — "+job.company,x,y,w,cfg.font+.3,cfg.font*cfg.line);doc.setFont("helvetica","italic");y=addText(doc,job.dates,x,y,w,cfg.font-.3,cfg.font*cfg.line);doc.setFont("helvetica","normal");job.items.forEach(item=>{y=addText(doc,"• "+item,x+2,y,w-2,cfg.font,cfg.font*cfg.line);});y+=2;});
@@ -28,7 +28,7 @@ heading("CERTIFICATIONS & PROFESSIONAL CREDENTIALS");cv.credentials.forEach(v=>{
 heading("EDUCATION");cv.education.forEach(v=>{y=addText(doc,"• "+v,x,y,w,cfg.font,cfg.font*cfg.line);});
 heading("PORTFOLIO EVIDENCE");cv.portfolio.forEach(v=>{y=addText(doc,"• "+v,x,y,w,cfg.font,cfg.font*cfg.line);});
 heading("EVIDENCE BOUNDARY");para(cv.notice);heading("MOBILITY & WORK AUTHORISATION");para(cv.mobility);
-const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(cv.name+" | "+cfg.label+" | "+i+"/"+pages,pageW-cfg.margin,pageH-8,{align:"right"});}
+const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(85,100,118);doc.text(cv.name+" | "+cfg.label+" | "+i+"/"+pages,pageW-cfg.margin,pageH-8,{align:"right"});}
 doc.save("Hazvinei_N_Masiya_CV_"+key+".pdf");$("status").textContent="Downloaded "+cfg.label+" PDF ("+cfg.format.toUpperCase()+").";}
 try{const response=await fetch("/assets/data/master-cv.json");if(!response.ok)throw Error("CV data unavailable");cv=await response.json();render();await detect();$("download").addEventListener("click",()=>{const b=$("download");b.disabled=true;try{build()}catch(e){$("status").textContent=e.message;}finally{b.disabled=false;}});}catch(e){$("status").textContent="The CV could not be loaded. Please refresh the page or contact the site owner.";}
 })();
