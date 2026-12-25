@@ -157,6 +157,10 @@ Python · Bash · PowerShell · JSON/YAML · IOC enrichment · alert-triage auto
 ### Cybersecurity & Security
 - **CompTIA Security+ Certified (SY0-701)**
 - **Introduction to AI Security** — AI Security University
+- **LLM Security Fundamentals** — AI Security University
+- **MCP Security Fundamentals** — AI Security University
+- **AI Security for Everyone** — AI Security University
+- **AI Security & Governance** — Securiti
 - **Junior Cybersecurity Analyst Career Path** — Cisco
 - **Introduction to Cybersecurity** — Cisco
 
