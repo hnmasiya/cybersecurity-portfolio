@@ -1311,60 +1311,13 @@ Caller User: 'bad_actor_admin'</code>
             </div>
         </section>
 
-        <!-- Certifications & Education | synchronised with master CV -->
+        <!-- Certifications & Education are rendered from assets/data/master-cv.json -->
         <section id="certs">
-            <div class="section-header">
-                <h2 class="section-title">Certifications & Education</h2>
-            </div>
-            <div class="grid-4">
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-green);margin-bottom:.25rem;">CompTIA</div>
-                    <h4 style="font-size:1rem;font-weight:700;">CompTIA Security+ (SY0-701)</h4>
-                    <a href="https://www.credly.com/badges/adb2955b-8ff9-4cd8-9368-e71c8c4e40d3" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certification →</a>
-                </div>
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-blue);margin-bottom:.25rem;">Google</div>
-                    <h4 style="font-size:1rem;font-weight:700;">Google Cybersecurity Professional Certificate</h4>
-                </div>
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-blue);margin-bottom:.25rem;">Google</div>
-                    <h4 style="font-size:1rem;font-weight:700;">Google IT Support Professional Certificate</h4>
-                    <a href="https://www.credly.com/badges/ffe02972-0a4f-49fe-b18a-2081f63e3b96" target="_blank" rel="noopener noreferrer" class="btn-link">View &amp; Verify Badge →</a>
-                </div>
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-cyan);margin-bottom:.25rem;">AI Security University</div>
-                    <h4 style="font-size:1rem;font-weight:700;">Introduction to AI Security</h4>
-                </div>
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-cyan);margin-bottom:.25rem;">AI Security University</div>
-                    <h4 style="font-size:1rem;font-weight:700;">LLM Security Fundamentals</h4>
-                    <a href="https://aisec.university/verify/412354ef-9c26-43d9-a5f3-6ca72f92a6c4" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate →</a>
-                </div>
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-cyan);margin-bottom:.25rem;">AI Security University</div>
-                    <h4 style="font-size:1rem;font-weight:700;">MCP Security Fundamentals</h4>
-                    <a href="https://aisec.university/verify/27a89aa8-901c-4455-8835-6d55b2a0ec06" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate →</a>
-                </div>
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-cyan);margin-bottom:.25rem;">AI Security University</div>
-                    <h4 style="font-size:1rem;font-weight:700;">AI Security for Everyone</h4>
-                    <a href="https://aisec.university/verify/31f5ac45-dfee-4e64-99c0-ac5ea4ddab58" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate →</a>
-                </div>
-                <div class="card" style="padding:1.25rem;">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-cyan);margin-bottom:.25rem;">Securiti</div>
-                    <h4 style="font-size:1rem;font-weight:700;">AI Security &amp; Governance</h4>
-                    <p style="font-size:.85rem;color:var(--text-muted);">Certificate ID: 150EAD8FC-150EAD711-14AC6BB4A</p>
-                </div>
-            </div>
-            <div class="section-header" style="margin-top:2.5rem;">
-                <h3 class="section-title">Education</h3>
-            </div>
-            <div class="grid-4">
-                <div class="card" style="padding:1.25rem;"><h4>BSc Computer Science</h4><p>Unicaf University · In progress; expected 2027</p></div>
-                <div class="card" style="padding:1.25rem;"><h4>Diploma in Information Systems</h4><p>MacMaine School of Computing</p></div>
-                <div class="card" style="padding:1.25rem;"><h4>Diploma in Information Technology</h4><p>MacMaine School of Computing</p></div>
-                <div class="card" style="padding:1.25rem;"><h4>Coursework toward Diploma in Networking &amp; PC Maintenance</h4><p>MacMaine School of Computing · Coursework completed; diploma not claimed</p></div>
-            </div>
+            <div class="section-header"><h2 class="section-title">Certifications & Education</h2></div>
+            <p id="cv-sync-status" class="project-desc" role="status" aria-live="polite">Loading the latest credentials and education…</p>
+            <div id="cv-certifications" class="grid-4"></div>
+            <div class="section-header" style="margin-top:2.5rem;"><h3 class="section-title">Education</h3></div>
+            <div id="cv-education" class="grid-4"></div>
         </section>
 
 
@@ -1737,7 +1690,9 @@ Caller User: 'bad_actor_admin'</code>
                 return;
             }
 
-            if (commands[command]) {
+            if (command === 'certs' && window.portfolioMasterCv) {
+                window.portfolioMasterCv.certifications.forEach(line => appendTerminalLine(line));
+            } else if (commands[command]) {
                 commands[command].forEach(line => appendTerminalLine(line));
             } else {
                 appendTerminalLine('Command not found: ' + command + '. Type \'help\' for available commands.');
@@ -1880,6 +1835,61 @@ Caller User: 'bad_actor_admin'</code>
         }
 
         document.addEventListener('DOMContentLoaded', loadAutoSyncedProjects);
+
+        // Single source of truth: render homepage credentials and education from master-cv.json.
+        async function loadMasterCvCredentials() {
+            const status = document.getElementById('cv-sync-status');
+            const certGrid = document.getElementById('cv-certifications');
+            const educationGrid = document.getElementById('cv-education');
+            if (!status || !certGrid || !educationGrid) return;
+            try {
+                const response = await fetch('/assets/data/master-cv.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Master CV request failed: ' + response.status);
+                const cv = await response.json();
+                const certifications = Array.isArray(cv.certifications) ? cv.certifications : [];
+                const education = Array.isArray(cv.education) ? cv.education : [];
+                if (!certifications.length || !education.length) throw new Error('Master CV credentials or education are empty.');
+                window.portfolioMasterCv = { certifications, education };
+                const verifyLinks = {
+                    'CompTIA Security+ (SY0-701)': 'https://www.credly.com/badges/adb2955b-8ff9-4cd8-9368-e71c8c4e40d3',
+                    'Google IT Support Professional Certificate': 'https://www.credly.com/badges/ffe02972-0a4f-49fe-b18a-2081f63e3b96',
+                    'AI Security for Everyone — AI Security University': 'https://aisec.university/verify/31f5ac45-dfee-4e64-99c0-ac5ea4ddab58',
+                    'LLM Security Fundamentals — AI Security University': 'https://aisec.university/verify/412354ef-9c26-43d9-a5f3-6ca72f92a6c4',
+                    'MCP Security Fundamentals — AI Security University': 'https://aisec.university/verify/27a89aa8-901c-4455-8835-6d55b2a0ec06'
+                };
+                function makeCard(value, kind) {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.style.padding = '1.25rem';
+                    const institution = document.createElement('div');
+                    institution.style.cssText = "font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--accent-cyan);margin-bottom:.25rem;";
+                    const split = value.split(' — ');
+                    institution.textContent = split.length > 1 ? split[split.length - 1] : (kind === 'education' && value.includes('Unicaf') ? 'Unicaf University' : kind === 'education' ? 'MacMaine School of Computing' : 'Professional certification');
+                    const heading = document.createElement('h4');
+                    heading.style.cssText = 'font-size:1rem;font-weight:700;';
+                    heading.textContent = value;
+                    card.append(institution, heading);
+                    if (verifyLinks[value]) {
+                        const link = document.createElement('a');
+                        link.href = verifyLinks[value];
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.className = 'btn-link';
+                        link.textContent = 'Verify credential →';
+                        card.append(link);
+                    }
+                    return card;
+                }
+                certGrid.replaceChildren(...certifications.map(value => makeCard(String(value), 'certification')));
+                educationGrid.replaceChildren(...education.map(value => makeCard(String(value), 'education')));
+                status.textContent = 'Automatically synchronised from the master CV.';
+            } catch (error) {
+                status.textContent = 'The master CV could not be loaded. Please try again later; displayed credentials have not been replaced with stale data.';
+                console.error('Master CV synchronisation failed:', error);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadMasterCvCredentials);
+
     </script>
 
 
