@@ -8,3 +8,11 @@ updates:
     labels:
       - dependencies
       - security
+  - package-ecosystem: terraform
+    directory: "/Cloud-Security/GCP-Project-Security-Lab/Terraform"
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - security
