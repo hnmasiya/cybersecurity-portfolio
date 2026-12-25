@@ -40,7 +40,30 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --disable-pip-version-check "sigma-cli==3.1.0" "pySigma-validators-sigmahq"
-          sigma check --fail-on-error SOC/Detection-as-Code/detections/windows-suspicious-process.yml
+
+          # SigmaHQ's remote validator data can temporarily return HTTP 503
+          # when its backend is overloaded. Retry only that transient failure;
+          # real Sigma rule validation errors should fail immediately.
+          log_file="$(mktemp)"
+          trap 'rm -f "$log_file"' EXIT
+          for attempt in 1 2 3; do
+            if sigma check --fail-on-error SOC/Detection-as-Code/detections/windows-suspicious-process.yml >"$log_file" 2>&1; then
+              cat "$log_file"
+              exit 0
+            fi
+
+            if grep -Eq 'HTTP Error 503|Backend\.max_conn reached' "$log_file" && [ "$attempt" -lt 3 ]; then
+              echo "[WARN] SigmaHQ returned HTTP 503 (attempt $attempt/3); retrying after backoff."
+              cat "$log_file"
+              sleep "$((attempt * 10))"
+            else
+              cat "$log_file"
+              exit 1
+            fi
+          done
+
+          echo "[FAIL] Sigma validation did not succeed after 3 attempts."
+          exit 1
 
       - name: Validate public repository contract
         shell: bash
