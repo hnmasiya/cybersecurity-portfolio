@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Generate Hazvinei Masiya's current, evidence-backed cybersecurity and IT infrastructure CV.">
+<title>Build Current CV | Hazvinei Nomatter Masiya</title>
+<link rel="stylesheet" href="/assets/css/cybersecurity-ui.css">
+<style>
+:root{color-scheme:dark;--bg:#080b11;--card:#111827;--border:#263247;--text:#f8fafc;--muted:#94a3b8;--green:#10b981}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding:clamp(16px,4vw,36px)}
+main{width:min(920px,100%);margin:0 auto}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:clamp(18px,4vw,30px);margin:18px 0}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin:0 0 10px}.muted{color:var(--muted)}label{display:block;font-weight:650;margin:0 0 8px}select,button{font:inherit;border-radius:9px;padding:12px 14px;max-width:100%}select{width:100%;background:#0b1220;color:var(--text);border:1px solid #42516a}button{background:var(--green);color:#04150e;border:0;font-weight:750;cursor:pointer;width:100%;margin-top:12px}button:disabled{opacity:.65;cursor:wait}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}.list{padding-left:22px}.job{padding:12px 0;border-bottom:1px solid var(--border)}.job:last-child{border:0}a{color:#7dd3fc} .back{display:inline-block;margin-bottom:18px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/resumes.html">← Back to resume downloads</a>
+<h1>Current professional CV</h1>
+<p class="muted">This CV is generated from the maintained master profile and reflects the projects, credentials and technical evidence published in the GitHub portfolio. Professional employment is kept separate from independent labs and simulations.</p>
+<section class="panel">
+<div class="grid">
+<div><label for="region">CV format</label><select id="region">
+<option value="auto">Choose automatically by location</option>
+<option value="southern-africa">Zimbabwe / Southern Africa</option>
+<option value="east-africa">Kenya / East Africa</option>
+<option value="uk-europe">UK / Europe</option>
+<option value="gulf">Gulf / Middle East</option>
+<option value="north-america">USA / Canada</option>
+<option value="anz">Australia / New Zealand</option>
+<option value="international">International</option>
+</select></div>
+<div><label>Download</label><button id="download" type="button">Generate and download current CV (PDF)</button></div>
+</div>
+<p id="status" class="muted" role="status" aria-live="polite">Loading verified CV information…</p>
+</section>
+<section class="panel"><h2>Professional profile</h2><p id="summary"></p></section>
+<section class="panel"><h2>Technical skills</h2><p id="skills"></p></section>
+<section class="panel"><h2>Professional experience</h2><div id="experience"></div></section>
+<section class="panel"><h2>Certifications &amp; credentials</h2><ul id="credentials" class="list"></ul></section>
+<section class="panel"><h2>Education</h2><ul id="education" class="list"></ul></section>
+<section class="panel"><h2>GitHub portfolio evidence</h2><ul id="portfolio" class="list"></ul></section>
+<section class="panel"><h2>Evidence boundary</h2><p id="notice"></p><h2>Mobility &amp; work authorisation</h2><p id="mobility"></p></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" integrity="sha512-xODc9n6X6bP7dWv7g7Y0fK5w5V6xwVYV8y0K2jvYv3V0n7h3J8G0b9Y1VQ9V7x9f" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="/assets/js/resume-builder.js"></script>
+</body>
+</html>
