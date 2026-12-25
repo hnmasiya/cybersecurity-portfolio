@@ -188,8 +188,9 @@ Python · Bash · PowerShell · JSON/YAML · IOC enrichment · alert-triage auto
 ## 🎓 Education
 
 - **BSc in Computer Science** — Unicaf University · In Progress
-- **Diploma in Information Technology** — Macmaine School of Computing
-- **Diploma in PC Maintenance and Networking** — Macmaine School of Computing
+- **Diploma in Information Technology** — MacMaine School of Computing
+- **Coursework toward Diploma in Networking & PC Maintenance** — MacMaine School of Computing
+- **Diploma in Information Systems** — MacMaine School of Computing
 
 ---
 
