@@ -1846,7 +1846,7 @@ Caller User: 'bad_actor_admin'</code>
                 const response = await fetch('/assets/data/master-cv.json', { cache: 'no-store' });
                 if (!response.ok) throw new Error('Master CV request failed: ' + response.status);
                 const cv = await response.json();
-                const certifications = Array.isArray(cv.certifications) ? cv.certifications : [];
+                const certifications = Array.isArray(cv.credentials) ? cv.credentials : (Array.isArray(cv.certifications) ? cv.certifications : []);
                 const education = Array.isArray(cv.education) ? cv.education : [];
                 if (!certifications.length || !education.length) throw new Error('Master CV credentials or education are empty.');
                 window.portfolioMasterCv = { certifications, education };
