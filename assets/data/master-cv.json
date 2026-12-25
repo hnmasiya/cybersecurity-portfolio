@@ -1,6 +1,6 @@
 {
   "name": "Hazvinei N Masiya",
-  "headline": "IT Support & Infrastructure Specialist | Cybersecurity Operations",
+  "headline": "IT Support Engineer | Network & SD-WAN | Active Directory & Microsoft 365 | CompTIA Security+ | Aspiring SOC Analyst (Wazuh SIEM)",
   "location": "Harare, Zimbabwe",
   "email": "",
   "links": [
@@ -17,29 +17,43 @@
       "url": "https://www.linkedin.com/in/hazvinei-masiya/"
     }
   ],
-  "summary": "IT support and infrastructure professional with 12+ years of experience supporting business users, endpoints, networks and business-critical technology. Experienced in Windows, Active Directory, Microsoft 365, LAN/Wi-Fi troubleshooting, network infrastructure, remote support and customer-facing technical operations. Building on this foundation through hands-on cybersecurity portfolio work in SIEM monitoring, alert triage, detection engineering, incident investigation, network analysis and security automation.",
+  "summary": "IT Support Engineer with 12+ years of experience across IT support, networks and infrastructure, now advancing into security operations. CompTIA Security+ certified. Experienced supporting users, Windows endpoints, Active Directory, Microsoft 365, LAN/Wi-Fi and enterprise SD-WAN. Hands-on cybersecurity portfolio work includes Wazuh and Splunk SIEM monitoring, alert triage, detection engineering, MITRE ATT&CK mapping, network analysis and Python security automation. Professional employment is distinguished from independent labs and coursework.",
   "skills": [
+    "IT Support",
+    "Technical Support",
+    "Help Desk",
+    "Desktop Support",
+    "Incident Management",
+    "SLA-driven Support",
     "Windows 10/11",
     "Windows Server",
     "Active Directory",
+    "Microsoft Entra ID",
     "Microsoft 365",
     "Exchange Online",
     "LAN/WAN",
     "TCP/IP",
     "Wi-Fi",
     "VPN",
-    "Cisco and Aruba networking",
+    "Firewalls",
+    "Cisco and Aruba Networking",
     "Dell Versa SD-WAN",
     "AnyDesk",
     "TeamViewer",
-    "RDP",
-    "Wazuh",
+    "Remote Desktop Protocol (RDP)",
+    "Wazuh SIEM",
     "Splunk",
+    "Security Operations",
+    "Alert Triage",
+    "Detection Engineering",
+    "Sigma",
+    "MITRE ATT&CK",
+    "Incident Investigation",
     "Wireshark",
     "Nmap",
     "Python",
-    "SIEM",
-    "MITRE ATT&CK",
+    "PowerShell",
+    "Linux",
     "Zendesk",
     "GrooveHQ",
     "IQ Retail",
@@ -48,14 +62,18 @@
   ],
   "experience": [
     {
-      "role": "IT Support / Infrastructure Consultant",
+      "role": "IT Support Engineer / Infrastructure Consultant",
       "company": "Zuetech Technology Solutions",
       "dates": "January 2021 – Present",
       "items": [
-        "Provide first- and second-line support across client environments, troubleshooting Windows workstations, Microsoft 365, Active Directory, software and connectivity.",
-        "Support user accounts and access, workstation deployment, incident follow-up and technical service continuity.",
-        "Provide remote support using AnyDesk, TeamViewer and Remote Desktop Protocol.",
-        "Contribute to client infrastructure engagements involving enterprise networking and SD-WAN deployments."
+        "Handle approximately 15 support tickets per day, providing on-site and remote support for Windows, Microsoft 365, user access, applications and connectivity.",
+        "Administer user accounts and access across Active Directory, Microsoft Entra ID (Azure AD) and Microsoft 365.",
+        "Resolve Windows, Microsoft 365 and LAN/Wi-Fi faults in Cisco and Aruba environments.",
+        "Installed and configured two Dell Versa VEP1485 SD-WAN appliances for an international airport client (2026).",
+        "Racked and CLI-configured two further VEP1485 appliances for an aviation IT provider (2026).",
+        "Upgraded VOS and migrated SD-WAN on VEP1425 appliances at an airline's airport and city offices (2026).",
+        "Upgraded a client network by replacing switches, installing access points and door sensors.",
+        "Order equipment from vendors and manage return merchandise authorisations (RMAs) for faulty hardware."
       ]
     },
     {
@@ -63,8 +81,10 @@
       "company": "Raising Dawn Investments",
       "dates": "2019 – 2020",
       "items": [
-        "Delivered desktop, application, printer and network support across business locations.",
-        "Supported IQ Retail POS, Yeastar PABX, Sophos RED and VPN connectivity."
+        "Supported multiple branches, including laptops, printers, IQ Retail POS and Yeastar PABX.",
+        "Supported Sophos VPN over Sophos RED devices and firewall anti-spam filtering.",
+        "Resolved hardware, software, application and connectivity faults.",
+        "Maintained asset records and work orders, managed RMAs and trained branch staff."
       ]
     },
     {
@@ -72,16 +92,21 @@
       "company": "Compusys Technology",
       "dates": "2016 – 2018",
       "items": [
-        "Provided desktop, hardware, software and RetailMan POS support; coordinated vendor support and equipment returns."
+        "Installed, configured and supported RetailMan POS for business customers.",
+        "Re-imaged and domain-joined laptops and configured email for a telecommunications deployment project.",
+        "Installed switches and access points and diagnosed equipment faults.",
+        "Placed supplier orders, managed RMAs and coached staff on new systems."
       ]
     },
     {
       "role": "Help Desk Support Technician",
-      "company": "shermanit",
+      "company": "ShermanIT",
       "dates": "2014 – 2015",
       "items": [
-        "Supported 200+ users across multiple locations and handled approximately 15–20 tickets per day.",
-        "Used Zendesk and GrooveHQ for incident logging, prioritisation, resolution and escalation."
+        "Supported 200+ users across multiple locations within SLAs, handling approximately 15–20 tickets per day using Zendesk and GrooveHQ.",
+        "Administered Active Directory and Microsoft 365.",
+        "Upgraded a client infrastructure environment, including domain onboarding, VoIP phones and data migration.",
+        "Installed a client LAN and trained users."
       ]
     },
     {
