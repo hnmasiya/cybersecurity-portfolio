@@ -3,8 +3,24 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: daily
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - security
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - security
+  - package-ecosystem: terraform
+    directory: "/Cloud-Security/GCP-Project-Security-Lab/Terraform"
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
     labels:
       - dependencies
       - security
