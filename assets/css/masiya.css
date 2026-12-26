@@ -26,3 +26,16 @@ html:root:not([data-theme="light"]) body :is(header,.site-nav){background:rgba(1
 html:root:not([data-theme="light"]) body .kb-hint-banner,
 html:root:not([data-theme="light"]) body .hero-bg{display:none!important}
 }
+
+/* Shared top menu (added by assets/js/site-nav.js) */
+.hnm-nav{background:#0a101f;border-bottom:1px solid #22304d;font:500 15px/1.4 Inter,system-ui,sans-serif;position:relative;z-index:5}
+.hnm-nav-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.hnm-nav a{font-size:15px;text-decoration:none;color:#c6d0e3;display:inline-flex;align-items:center;min-height:44px}
+.hnm-nav .hnm-brand{font:700 20px 'Space Grotesk',Inter,sans-serif;color:#e8eefb}
+.hnm-nav .hnm-brand span{color:#5eead4}
+.hnm-links{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.hnm-nav .hnm-cv{border:1px solid #5eead4;border-radius:12px;padding:0 16px;color:#5eead4}
+.has-hnm-nav .site-nav .brand,.has-hnm-nav .site-nav .nav-links a[href="/"],.has-hnm-nav .site-nav .nav-links a[href="/#work"],.has-hnm-nav header .nav-container .logo{display:none}
+.has-hnm-nav body{flex-direction:column;justify-content:flex-start}
+.has-hnm-nav body > .hnm-nav{align-self:stretch}
+@media print{.hnm-nav{display:none}}
