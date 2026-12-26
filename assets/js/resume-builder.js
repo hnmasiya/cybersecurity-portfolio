@@ -13,7 +13,7 @@ const configs={
 function regionFor(code){if(["ZW","ZA","BW","NA","ZM","MZ","AO","LS","SZ"].includes(code))return"southern-africa";if(["KE","UG","TZ","RW","ET"].includes(code))return"east-africa";if(["GB","IE","DE","FR","NL","BE","CH","AT","SE","NO","DK","FI","IS","PL","CZ","SK","SI","HU","RO","BG","HR","GR","PT","ES","IT","LT","LV","EE","RS"].includes(code))return"uk-europe";if(["AE","SA","QA","BH","KW","OM"].includes(code))return"gulf";if(["US","CA"].includes(code))return"north-america";if(["AU","NZ"].includes(code))return"anz";return"international";}
 function safeText(el,value){$(el).textContent=value||""}
 function list(el,items){$(el).replaceChildren(...(items||[]).map(v=>{const li=document.createElement("li");li.textContent=v;return li;}));}
-function render(){safeText("summary",cv.summary);safeText("skills",cv.skills.join(" · "));list("credentials",cv.credentials);list("education",cv.education);list("portfolio",cv.portfolio);safeText("notice",cv.notice);safeText("mobility",cv.mobility);const root=$("experience");root.replaceChildren();cv.experience.forEach(job=>{const box=document.createElement("div");box.className="job";const h=document.createElement("h3");h.textContent=job.role+" — "+job.company;const p=document.createElement("p");p.className="muted";p.textContent=job.dates;const ul=document.createElement("ul");job.items.forEach(s=>{const li=document.createElement("li");li.textContent=s;ul.append(li)});box.append(h,p,ul);root.append(box);});}
+function render(){safeText("summary",cv.summary);safeText("skills",cv.skills.join(" · "));list("credentials",cv.credentials.concat(cv.githubCredentials||[]));list("education",cv.education);list("portfolio",cv.portfolio);safeText("notice",cv.notice);safeText("mobility",cv.mobility);const root=$("experience");root.replaceChildren();cv.experience.forEach(job=>{const box=document.createElement("div");box.className="job";const h=document.createElement("h3");h.textContent=job.role+" — "+job.company;const p=document.createElement("p");p.className="muted";p.textContent=job.dates;const ul=document.createElement("ul");job.items.forEach(s=>{const li=document.createElement("li");li.textContent=s;ul.append(li)});box.append(h,p,ul);root.append(box);});}
 async function detect(){try{const r=await fetch("https://ipapi.co/country/",{cache:"no-store"});if(!r.ok)throw Error("lookup");const code=(await r.text()).trim().toUpperCase();detectedRegion=regionFor(code);$("region").value="auto";$("status").textContent="Suggested format: "+configs[detectedRegion].label+". You can change it manually."; }catch(e){detectedRegion="international";$("status").textContent="Automatic location detection is unavailable. International format selected; you can choose another format.";}}
 function build(){
 if(!window.jspdf||!window.jspdf.jsPDF)throw Error("PDF library did not load. Check your connection and try again.");
@@ -53,7 +53,7 @@ job.items.forEach(item=>write("• "+item,baseFont,baseFont*line,2));
 y+=1.1*scale;
 });
 heading("CERTIFICATIONS & PROFESSIONAL CREDENTIALS");
-cv.credentials.forEach(v=>write("• "+v,baseFont,baseFont*line));
+cv.credentials.concat(cv.githubCredentials||[]).forEach(v=>write("• "+v,baseFont,baseFont*line));
 heading("EDUCATION");cv.education.forEach(v=>write("• "+v,baseFont,baseFont*line));
 heading("PORTFOLIO EVIDENCE");cv.portfolio.forEach(v=>write("• "+v,baseFont,baseFont*line));
 heading("EVIDENCE BOUNDARY");para(cv.notice);
