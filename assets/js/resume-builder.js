@@ -45,7 +45,7 @@ const para=value=>{write(value,baseFont,baseFont*line);y+=1.2*scale;};
 doc.setProperties({title:cv.name+" — "+cfg.label+" CV",subject:"Regional CV format",author:cv.name,creator:"masiya-hub.org CV builder"});
 doc.setFont("helvetica","bold");doc.setFontSize(20*scale);write(cv.name,20*scale,7*scale,0,"bold");
 write(cv.headline,10.2*scale,4.5*scale,0,"bold");
-write(cv.location+" | "+cv.links.map(l=>l.url).join(" | "),8.5*scale,4*scale);
+write(cv.location+" | "+(cv.email?cv.email+" | ":"")+cv.links.map(l=>l.url).join(" | "),8.5*scale,4*scale);
 y+=2*scale;doc.setDrawColor(95,125,150);doc.setLineWidth(0.35);doc.line(x,y,pageW-x,y);y+=5*scale;
 heading("PROFESSIONAL PROFILE");para(cv.summary);
 heading("TECHNICAL SKILLS");para(cv.skills.join(" · "));
