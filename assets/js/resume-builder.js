@@ -15,7 +15,7 @@ function safeText(el,value){$(el).textContent=value||""}
 function list(el,items){$(el).replaceChildren(...(items||[]).map(v=>{const li=document.createElement("li");li.textContent=v;return li;}));}
 function render(){if(!$("summary"))return;safeText("summary",cv.summary);safeText("skills",cv.skills.join(" · "));list("credentials",cv.credentials.concat(cv.githubCredentials||[]));list("education",cv.education);safeText("notice",cv.notice);safeText("mobility",cv.mobility);const root=$("experience");root.replaceChildren();cv.experience.forEach(job=>{const box=document.createElement("div");box.className="job";const h=document.createElement("h3");h.textContent=job.role+" — "+job.company;const p=document.createElement("p");p.className="muted";p.textContent=job.dates;const ul=document.createElement("ul");job.items.forEach(s=>{const li=document.createElement("li");li.textContent=s;ul.append(li)});box.append(h,p,ul);root.append(box);});}
 function say(text){if($("status"))$("status").textContent=text;}
-async function detect(){try{const r=await fetch("https://ipapi.co/country/",{cache:"no-store",signal:AbortSignal.timeout?AbortSignal.timeout(4000):undefined});if(!r.ok)throw Error("lookup");const code=(await r.text()).trim().toUpperCase();detectedRegion=regionFor(code);if($("region")){$("region").value="auto";say("Suggested format: "+configs[detectedRegion].label+". You can change it manually.");}else{say("Format for your location: "+configs[detectedRegion].label+".");} }catch(e){detectedRegion="international";say($("region")?"Automatic location detection is unavailable. International format selected; you can choose another format.":"Location could not be detected, so the international format will be used.");}}
+async function detect(){try{const r=await fetch("https://ipapi.co/country/",{cache:"no-store",signal:AbortSignal.timeout?AbortSignal.timeout(4000):undefined});if(!r.ok)throw Error("lookup");const code=(await r.text()).trim().toUpperCase();detectedRegion=regionFor(code);if($("region")){$("region").value="auto";say("Suggested format: "+configs[detectedRegion].label+". You can change it manually.");} }catch(e){detectedRegion="international";if($("region"))say("Automatic location detection is unavailable. International format selected; you can choose another format.");}}
 function build(){
 if(!window.jspdf||!window.jspdf.jsPDF)throw Error("PDF library did not load. Check your connection and try again.");
 const select=$("region");const key=!select||select.value==="auto"?detectedRegion:select.value;const cfg=configs[key]||configs.international;
@@ -71,7 +71,7 @@ doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8.5*fitScale);d
 doc.text(cv.name+" | "+cfg.label+" | "+i+"/"+pages,pageW/2,pageH-10,{align:"center"});
 }
 doc.save("Hazvinei_Masiya_Resume.pdf");
-say("Downloaded "+cfg.label+" PDF ("+cfg.format.toUpperCase()+", "+pages+" pages; 20 mm top and bottom margins).");
+say("");
 }
 const button=$("download");
 const ready=(async()=>{const response=await fetch("/assets/data/master-cv.json");if(!response.ok)throw Error("CV data unavailable");cv=await response.json();render();await detect();})();

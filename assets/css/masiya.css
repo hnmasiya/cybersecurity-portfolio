@@ -1,0 +1,28 @@
+/* Shared look matching the homepage: navy background, mint accent, Space Grotesk headings.
+   Loaded last. Screen only, so printing is unchanged. The light theme is left as it was. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+@media screen {
+html:root:not([data-theme="light"]){
+ color-scheme:dark;
+ /* portfolio.html */
+ --bg-body:#0a101f;--bg-nav:rgba(10,16,31,.94);--bg-card:#111a2e;--bg-card-hover:#15213a;--bg-terminal:#0d1527;
+ --border-highlight:#33456b;--text-primary:#e8eefb;--text-secondary:#c6d0e3;--text-muted:#a7b4cc;
+ --accent-green:#5eead4;--accent-cyan:#5eead4;--accent-blue:#8db8ff;--accent-purple:#c4b5fd;--cyber-panel:#111a2e;
+ /* detail pages */
+ --bg:#0a101f;--nav:rgba(10,16,31,.94);--card:#111a2e;--card2:#15213a;--terminal:#0d1527;--border:#22304d;--border-hi:#33456b;
+ --text:#e8eefb;--muted:#a7b4cc;--dim:#8d9bb5;--green:#5eead4;--green2:#5eead4;--cyan:#99f6e4;--blue:#8db8ff;--glow:transparent;
+ background:#0a101f!important;
+}
+html:root:not([data-theme="light"]) body{background:#0a101f!important;color:#e8eefb;font-family:Inter,system-ui,sans-serif!important}
+html:root:not([data-theme="light"]) body::before{display:none}
+html:root:not([data-theme="light"]) body :is(h1,h2,h3,.hero-title,.section-title,.project-title){font-family:'Space Grotesk',Inter,sans-serif!important;color:#e8eefb!important;letter-spacing:-.01em}
+html:root:not([data-theme="light"]) body h1 .grad{background:none!important;-webkit-text-fill-color:#5eead4!important;color:#5eead4!important}
+html:root:not([data-theme="light"]) body :is(.card,.glass-card,.panel,.siem-showcase,section.card){background:#111a2e!important;border:1px solid #22304d!important;border-radius:16px!important;box-shadow:none}
+html:root:not([data-theme="light"]) body a:not([class*="btn"]):not(.logo):not(.brand){color:#5eead4}
+html:root:not([data-theme="light"]) body :is(.btn-primary,a.btn,button#download){background:#5eead4!important;border:1px solid #5eead4!important;color:#06231f!important;border-radius:12px!important}
+html:root:not([data-theme="light"]) body :is(.btn-outline,.btn-nav-action,.filter-btn,.btn-link,.btn-quicklook){border-radius:12px!important;border-color:#33456b!important}
+html:root:not([data-theme="light"]) body :is(.tag,.project-badge,.metric-badge){background:#17233b!important;border-color:#22304d!important;border-radius:999px!important}
+html:root:not([data-theme="light"]) body :is(header,.site-nav){background:rgba(10,16,31,.94)!important;border-color:#1c2842!important}
+html:root:not([data-theme="light"]) body .kb-hint-banner,
+html:root:not([data-theme="light"]) body .hero-bg{display:none!important}
+}
