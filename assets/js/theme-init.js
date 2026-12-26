@@ -1,15 +1,8 @@
-/* Calm theme bootstrap: pick the saved theme, else follow the device setting. Runs in <head> to avoid a flash. */
+/* Calm theme bootstrap: pick the saved theme, else dark to match the homepage. Runs in <head> to avoid a flash. */
 (function () {
   var root = document.documentElement, KEY = "portfolio-theme", saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
-  function system() { return mq && mq.matches ? "light" : "dark"; }
-  root.setAttribute("data-theme", saved === "light" || saved === "dark" ? saved : system());
-  /* follow the device until the visitor picks a theme themselves */
-  if (mq && mq.addEventListener) mq.addEventListener("change", function () {
-    var s = null; try { s = localStorage.getItem(KEY); } catch (e) {}
-    if (s !== "light" && s !== "dark") root.setAttribute("data-theme", system());
-  });
+  root.setAttribute("data-theme", saved === "light" || saved === "dark" ? saved : "dark");
   /* remember a manual choice (any page's toggle just flips data-theme) */
   var first = true;
   new MutationObserver(function () {
