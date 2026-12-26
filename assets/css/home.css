@@ -1,0 +1,17 @@
+body{margin:0}
+a{color:#5eead4;text-decoration:none}a:hover{color:#99f6e4}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.card{background:#111a2e;border:1px solid #22304d;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+a.card{color:#e8eefb;transition:transform .2s,border-color .2s}a.card:hover{transform:translateY(-4px);border-color:#5eead4;color:#e8eefb}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.06em;color:#fbbf24}
+.muted{color:#a7b4cc;line-height:1.65}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600}
+.pill{padding:8px 14px;border-radius:999px;background:#17233b;font-size:14px}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+html{scroll-behavior:smooth}
+body{background:#0a101f}
+img{height:auto;max-width:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
