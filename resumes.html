@@ -16,70 +16,20 @@
 <section class="card">
 <h2>HN Masiya Resume</h2>
 <div class="download">
-<a class="btn" href="/resume-builder.html">📄 Build / Download Current CV (updated from GitHub)</a>
-<p style="margin-top:12px;color:var(--muted);font-size:.9rem;line-height:1.5">The current CV is generated from the maintained master profile, including verified GitHub lab work, technical skills and credentials. Regional PDF files below are retained as older downloads.</p>
-<a id="download" class="btn" style="margin-top:14px;background:transparent;color:var(--text);border-color:var(--border)" href="resume-variants/pdf/international.pdf" rel="noopener" download="Hazvinei_Masiya_Resume.pdf">Legacy regional PDF (older version)</a>
+<a id="download" class="btn" href="resume-variants/pdf/international.pdf" download="Hazvinei_Masiya_Resume.pdf">📄 Download Resume</a>
+<p id="status" role="status" aria-live="polite" style="margin-top:14px;font-size:.9rem">Checking your location…</p>
+<p style="margin-top:8px;font-size:.9rem">One current resume, formatted automatically for your location.</p>
 </div>
 </section>
 </main>
 <script>
-const countryToVariant={
-US:"us-resume",CA:"canadian-resume",GB:"uk-cv",IE:"irish-cv",
-AU:"australian-resume",NZ:"new-zealand-resume",
-DE:"german-cv",FR:"french-cv",NL:"dutch-cv",CH:"swiss-cv",
-AE:"uae-resume",QA:"qatar-resume",SA:"saudi-arabia-resume",
-ZA:"south-african-cv",ZW:"zimbabwe-cv",NG:"nigerian-cv",KE:"kenyan-cv",
-IN:"indian-resume",SG:"singapore-resume",JP:"japan-resume",KR:"south-korea-resume",
-BR:"brazil-resume",MX:"mexico-resume"
-};
-const regionCountries={
-europe:new Set("AL AD AT BE BG HR CY CZ DK EE FI GR HU IS IT LV LI LT LU MT MC ME NO PL PT RO SM RS SK SI ES SE UA VA".split(" ")),
-africa:new Set("DZ AO BW CM EG ET GH KE MW MZ NA RW SN TZ UG ZM ZW ZA NG".split(" ")),
-middleEast:new Set("BH IL JO KW LB OM QA SA AE".split(" ")),
-asiaPacific:new Set("BD CN HK ID JP KH LK MY MM NP PH PK SG TH TW VN AU NZ".split(" "))
-};
-function variantFor(code){
- if(countryToVariant[code]) return countryToVariant[code];
- if(regionCountries.europe.has(code)) return "europe";
- if(regionCountries.africa.has(code)) return "africa";
- if(regionCountries.middleEast.has(code)) return "middle-east";
- if(regionCountries.asiaPacific.has(code)) return "asia-pacific";
+/* Ready-made PDF used when the resume cannot be built in the browser. */
+function fallbackVariant(){
  return "international";
 }
-function applyResumeLink(variant){
- const link=document.getElementById("download");
- link.href="resume-variants/pdf/"+variant+".pdf";
- link.setAttribute("download","Hazvinei_Masiya_Resume.pdf");
- link.removeAttribute("target");
- link.setAttribute("rel","noopener");
- link.setAttribute("aria-label","Download Hazvinei_Masiya_Resume.pdf");
- link.dataset.variant=variant;
-}
-async function downloadResume(event){
- event.preventDefault();
- const link=document.getElementById("download");
- const variant=link.dataset.variant||"international";
- try{
-   const response=await fetch(link.href,{cache:"no-store"});
-   if(!response.ok) throw new Error("resume download failed");
-   const blob=await response.blob();
-   const objectUrl=URL.createObjectURL(blob);
-   const anchor=document.createElement("a");
-   anchor.href=objectUrl;
-   anchor.download="Hazvinei_Masiya_Resume.pdf";
-   document.body.appendChild(anchor);
-   anchor.click();
-   anchor.remove();
-   setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
- }catch(error){
-   window.location.href=link.href;
- }
-}
-document.getElementById("download").addEventListener("click",downloadResume);
-fetch("https://ipapi.co/country/",{cache:"no-store"})
- .then(r=>r.ok?r.text():Promise.reject(new Error("country lookup failed")))
- .then(code=>applyResumeLink(variantFor(code.trim().toUpperCase())))
- .catch(()=>applyResumeLink("international"));
+document.getElementById("download").href="resume-variants/pdf/"+fallbackVariant()+".pdf";
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="/assets/js/resume-builder.js"></script>
 </body>
 </html>
