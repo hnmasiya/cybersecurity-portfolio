@@ -11,3 +11,7 @@ Evidence: evidence/entra-investigation.json, detections/entra-sentinel-detection
 Controls: MFA, Conditional Access, risk-based sign-in, least privilege, privileged identity management, OAuth governance and session/token revocation.
 
 Safety: no password-spraying automation or real identity attack is performed.
+
+## Findings
+
+Password spray signals, impossible travel, a risky OAuth consent and a privileged-group change pointed to a compromised identity. All data is synthetic.

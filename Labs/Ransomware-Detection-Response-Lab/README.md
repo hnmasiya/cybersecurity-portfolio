@@ -11,3 +11,7 @@ Evidence: evidence/ransomware-simulation.json, detections/ransomware-wazuh-sysmo
 Detection themes: mass file modification, suspicious process ancestry, encryption-like activity and abnormal endpoint behavior.
 
 Response: isolate endpoint, preserve evidence, identify scope, validate backups, eradicate persistence, restore systems and monitor for recurrence.
+
+## Findings
+
+The simulated telemetry showed 1,842 file operations and a burst of 31 new processes. The response was to isolate, preserve evidence and check backups. All data is synthetic.
