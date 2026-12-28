@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T07:28:58.038181+00:00",
+  "generated_at": "2026-12-27T11:26:19.087029+00:00",
   "source": "https://github.com/hnmasiya",
   "scope": "public, non-fork, non-archived security-related repositories owned by hnmasiya",
   "projects": [
@@ -33,7 +33,7 @@
     },
     {
       "name": "Datacom-Cyber-Security-Operations-Job-Simulation",
-      "description": "Datacom Cyber Security Operations Job Simulation — Forage Completed: September 20, 2026 - Format: Forage virtual job simulation - Focus: cyberattack investigation, risk assessment, security analysis and recommendations - Scenario work: simulated ransomware...",
+      "description": "Forage virtual job simulation: ransomware incident investigation and cybersecurity risk assessment.",
       "url": "https://github.com/hnmasiya/Datacom-Cyber-Security-Operations-Job-Simulation",
       "topics": []
     },
@@ -52,7 +52,7 @@
     },
     {
       "name": "mastercard-cybersecurity-job-simulation",
-      "description": "Mastercard Cybersecurity Job Simulation — Forage Completed: September 20, 2026 - Format: Forage virtual job simulation - Focus: security awareness, phishing analysis, simulation design and training - Scenario: Security Awareness Team - Skills: phishing anal...",
+      "description": "Forage virtual job simulation: phishing simulation design, campaign analysis and security awareness training.",
       "url": "https://github.com/hnmasiya/mastercard-cybersecurity-job-simulation",
       "topics": []
     },
